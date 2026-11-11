@@ -9,6 +9,12 @@ def calculate_first_round(list_players: list[Player], firstRound: Round):
     top_half = players_ordered[:mid]
     bottom_half = players_ordered[mid:]
 
-    PlayerRound()
+    for i in range(0, len(top_half), 1):
+        player_one = top_half[i]
+        player_two = bottom_half[i]
+
+        
+
+        PlayerRound()
 
 

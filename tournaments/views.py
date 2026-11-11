@@ -6,8 +6,9 @@ from rest_framework import status
 from .serializers import TournamentSerializer, TournamentPlayerSerializer
 from .models import Tournament, TournamentPlayer
 from rounds.serializers import RoundSerializer
+from rounds.helpers import calculate_first_round
 from rounds.models import Round, MatchStatus
-from players.helpers import validate_players_exist, calculate_first_round
+from players.helpers import validate_players_exist
 
 
 class ListTournamentsView(APIView):
