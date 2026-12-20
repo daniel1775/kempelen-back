@@ -7,7 +7,7 @@ from .serializers import TournamentSerializer, TournamentPlayerSerializer
 from .models import Tournament, TournamentPlayer
 from rounds.serializers import RoundSerializer
 from rounds.helpers import calculate_first_round
-from rounds.models import Round, MatchStatus
+from rounds.models import Round
 from players.helpers import validate_players_exist
 
 
@@ -44,8 +44,8 @@ class ListTournamentsView(APIView):
             )
             for player_id in players_request
         ]
-        TournamentPlayer.objects.bulk_create(players)
-        serializer_players = TournamentPlayerSerializer(data=players, many=True)
+        players_DB = TournamentPlayer.objects.bulk_create(players)
+        serializer_players = TournamentPlayerSerializer(players_DB, many=True)
         
         rounds = [
             Round(
