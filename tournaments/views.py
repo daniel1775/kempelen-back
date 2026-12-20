@@ -58,8 +58,8 @@ class ListTournamentsView(APIView):
         rounds_DB = Round.objects.bulk_create(rounds)
         serializer_rounds = RoundSerializer(rounds_DB, many=True)
 
-        # Parings
-        calculate_first_round(list_players, rounds_DB[0])
+        # Pairings
+        calculate_first_round(list_players, rounds_DB[0], tournament.score_byes)
 
         res = {
             **serializer_tournament.data,
