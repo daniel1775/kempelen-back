@@ -19,8 +19,8 @@ class RoundSerializer(serializers.ModelSerializer):
 
 class PlayerRoundSerializer(serializers.ModelSerializer):
     player = PlayerSerializer()
-    round = RoundSerializer()
-
+    single_round = RoundSerializer()
+    
     class Meta:
         model = PlayerRound
-        fields = ["id", "player", "round", "result"]
+        fields = ["id", "player", "single_round", "result"]
