@@ -32,10 +32,10 @@ class PlayerRound(models.Model):
     player_black = models.ForeignKey(
         Player, on_delete=models.CASCADE, null=True, related_name="player_rounds_black"
     )
-    round = models.ForeignKey(
+    single_round = models.ForeignKey(
         Round, on_delete=models.CASCADE, null=True, related_name="player_rounds"
     )
     result = models.FloatField(null=True)
 
     def __str__(self):
-        return f"{self.player_white} | {self.player_black} | {self.round} | {self.result}"
+        return f"{self.player_white} | {self.player_black} | {self.single_round} | {self.result}"
